@@ -1,0 +1,29 @@
+{
+  "revision": "1e4e8a24c79c6bad3becbdb5a332ffc352b7d5dd",
+  "sourceSha256": "f97bf0905901a810380e5f158e5344b9744b37248d76f2879c9d3dfa5b85a7f6",
+  "sources": {
+    "testlib/driver.cpp": "3bc6258759e62b96b88e9cc83115bf1df8b93b0a7cbe9817bf0bcd1c0b5f2e97",
+    "testlib/upstream/testlib.h": "bb323e3c89285214966076e0d23d5a295c5f6126da7ff198c1276ddb95ecb1a0",
+    "testlib/upstream/checkers/lcmp.cpp": "b9f5c7946652558df2e097da12848825de98eb2068e9ccf17e421dfcc852874f",
+    "testlib/upstream/checkers/wcmp.cpp": "81b8c97b755ff7e6331c212a054ab7d1a2378cc65786a0439f78e379c60e9fec",
+    "testlib/upstream/checkers/ncmp.cpp": "ba4c764def40f3a5687f5db2143e48e983116e0676e2da7566c9fedca1d23a2e",
+    "testlib/upstream/checkers/nyesno.cpp": "dc42b50580377b1fddffe5da7a4d3f9989622ef3eaac5a7e3213b8912976a548",
+    "testlib/upstream/checkers/rcmp4.cpp": "21b0fc9713d42464c04dcb300f6c518e6c62c72c916a3e6c124fa592cf91e10b",
+    "testlib/upstream/checkers/rcmp6.cpp": "bde9ec5a1bd164c01ee0abaee2f3fce881664401af253d08e67c0180eea2bea0",
+    "testlib/upstream/checkers/rcmp9.cpp": "48227808765808be0804baa63fcad841db77b92f31e7ad7df9eb84ca84e3f934"
+  },
+  "binarySha256": "5a7f99d34e9468e355e34fd13ab3ef3b7af93fd807150c698b658071af1a4521",
+  "compiler": "g++ (x86_64-win32-seh-rev0, Built by MinGW-Builds project) 13.2.0",
+  "flags": [
+    "-std=c++17",
+    "-O0",
+    "-s",
+    "-municode",
+    "-static-libgcc",
+    "-static-libstdc++",
+    "-Wl,--no-insert-timestamp",
+    "-Itestlib/upstream",
+    "-ffile-prefix-map=<build-root>=.",
+    "-fmacro-prefix-map=<build-root>=."
+  ]
+}

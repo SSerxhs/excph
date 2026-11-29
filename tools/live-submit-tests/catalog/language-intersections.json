@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-09-05",
+  "excphLanguages": [
+    "cpp",
+    "python",
+    "rust",
+    "c",
+    "js",
+    "java",
+    "ruby",
+    "csharp",
+    "go",
+    "haskell"
+  ],
+  "targets": {
+    "codeforces": {
+      "evidence": "https://codeforces.com/blog/entry/70771",
+      "labels": {
+        "cpp": "C++23 (GCC 14-64, msys2)",
+        "python": "PyPy 3-64",
+        "rust": "Rust 2021",
+        "c": "GNU GCC C11",
+        "js": "JavaScript V8",
+        "java": "Java 21 64bit",
+        "ruby": "Ruby 3",
+        "csharp": "C# 10 .NET",
+        "go": "Go 1.22",
+        "haskell": "Haskell GHC 8.10"
+      }
+    },
+    "nowcoder-acm": {
+      "evidence": "https://hr.nowcoder.com/article/486",
+      "labels": {
+        "cpp": "C++14",
+        "python": "PyPy3",
+        "rust": "Rust",
+        "c": "C",
+        "js": "JavaScript(V8)",
+        "java": "Java",
+        "ruby": "Ruby",
+        "csharp": "C#",
+        "go": "Go"
+      }
+    },
+    "nowcoder-practice": {
+      "evidence": "https://www.nowcoder.com/practice",
+      "labels": {
+        "cpp": "C++",
+        "python": "Python3",
+        "rust": "Rust",
+        "c": "C",
+        "js": "JavaScript",
+        "java": "Java",
+        "go": "Go"
+      }
+    },
+    "atcoder": {
+      "evidence": "https://img.atcoder.jp/file/language-update/2025-10/language-list.html",
+      "labels": {
+        "cpp": "C++23 (GCC 15.2.0)",
+        "python": "Python (CPython 3.12.3)",
+        "rust": "Rust 1.79.0",
+        "c": "C23 (GCC 14.2.0)",
+        "js": "JavaScript (Node.js 22.19.0)",
+        "java": "Java 24",
+        "ruby": "Ruby 3.2.2",
+        "csharp": "C# 13.0 (.NET 9.0.8)",
+        "go": "Go 1.25.1",
+        "haskell": "Haskell (GHC 9.8.4)"
+      }
+    },
+    "qoj": {
+      "evidence": "https://training.qoj.ac/blogs/221",
+      "labels": {
+        "cpp": "C++",
+        "python": "Python 3",
+        "rust": "Rust",
+        "c": "C",
+        "java": "Java",
+        "go": "Go",
+        "haskell": "Haskell"
+      }
+    },
+    "pta": {
+      "evidence": "https://pintia.cn/problem-sets/994805260223102976/problems/994805325918486528",
+      "labels": {
+        "cpp": "C++",
+        "python": "Python",
+        "rust": "Rust",
+        "c": "C",
+        "js": "JavaScript",
+        "java": "Java",
+        "ruby": "Ruby",
+        "csharp": "C#",
+        "go": "Go",
+        "haskell": "Haskell"
+      }
+    },
+    "libreoj": {
+      "evidence": "https://loj.ac/s",
+      "labels": {
+        "cpp": "C++",
+        "python": "Python 3",
+        "rust": "Rust",
+        "c": "C",
+        "java": "Java"
+      }
+    },
+    "virtualjudge": {
+      "evidence": "http://poj.org/faq.htm",
+      "labels": {
+        "cpp": "G++",
+        "c": "GCC",
+        "java": "Java"
+      }
+    },
+    "yosupo": {
+      "evidence": "https://github.com/yosupo06/library-checker-judge",
+      "labels": {
+        "cpp": "C++",
+        "python": "Python 3",
+        "rust": "Rust",
+        "java": "Java",
+        "go": "Go"
+      }
+    },
+    "hdu": {
+      "evidence": "https://bestcoder.hdu.edu.cn/faq.php?topic=java",
+      "labels": {
+        "cpp": "G++",
+        "c": "GCC",
+        "java": "Java"
+      }
+    },
+    "codechef": {
+      "evidence": "https://www.codechef.com/ide",
+      "labels": {
+        "cpp": "C++",
+        "python": "Python 3",
+        "rust": "Rust",
+        "c": "C",
+        "js": "Node.js",
+        "java": "Java",
+        "ruby": "Ruby",
+        "csharp": "C#",
+        "go": "Go",
+        "haskell": "Haskell"
+      }
+    },
+    "kattis": {
+      "evidence": "https://open.kattis.com/languages",
+      "labels": {
+        "cpp": "C++",
+        "python": "Python 3",
+        "rust": "Rust",
+        "c": "C",
+        "js": "JavaScript (Node.js)",
+        "java": "Java",
+        "ruby": "Ruby",
+        "csharp": "C#",
+        "go": "Go",
+        "haskell": "Haskell"
+      }
+    },
+    "spoj": {
+      "evidence": "https://www.spoj.com/info/",
+      "labels": {
+        "cpp": "C++",
+        "python": "Python 3",
+        "rust": "Rust",
+        "c": "C",
+        "js": "JavaScript",
+        "java": "Java",
+        "ruby": "Ruby",
+        "csharp": "C#",
+        "go": "Go",
+        "haskell": "Haskell"
+      }
+    },
+    "hydro": {
+      "evidence": "https://github.com/hydro-dev/Hydro/tree/master/packages/compile/config",
+      "labels": {
+        "cpp": "C++",
+        "python": "Python 3",
+        "rust": "Rust",
+        "c": "C",
+        "js": "JavaScript",
+        "java": "Java",
+        "csharp": "C#",
+        "go": "Go",
+        "haskell": "Haskell"
+      }
+    },
+    "jisuanke": {
+      "evidence": "https://www.jisuanke.com/contest/37162/environment",
+      "labels": {
+        "cpp": "C++",
+        "python": "Python",
+        "c": "C",
+        "java": "Java",
+        "go": "Go"
+      }
+    }
+  }
+}

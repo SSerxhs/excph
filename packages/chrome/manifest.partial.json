@@ -1,0 +1,9 @@
+{
+    "name": "exCPH 浏览器后端",
+    "author": "SSerxhs",
+    "version": "0.1.7",
+    "description": "exCPH 浏览器后端：导入竞赛题目和比赛、提交代码并跟踪评测结果。",
+    "icons": {
+        "48": "icon-48.png"
+    }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "excph",
+  "private": true,
+  "version": "0.1.7",
+  "packageManager": "pnpm@10.15.1",
+  "workspaces": [
+    "packages/protocol",
+    "packages/vscode",
+    "packages/chrome",
+    "tools/live-submit-tests"
+  ],
+  "scripts": {
+    "build": "corepack pnpm --filter @cph/protocol build && corepack pnpm --filter competitive-programming-helper vscode:prepublish && corepack pnpm --filter cph-submit webpack",
+    "test": "corepack pnpm --filter @cph/protocol test && corepack pnpm --filter cph-submit test:unit && corepack pnpm --filter competitive-programming-helper test",
+    "typecheck": "corepack pnpm --filter @cph/protocol build && corepack pnpm --filter competitive-programming-helper test-compile && corepack pnpm --filter cph-submit tsc",
+    "package": "corepack pnpm run package:artifacts && corepack pnpm run install:local",
+    "package:artifacts": "corepack pnpm run build && corepack pnpm run test:browser && corepack pnpm --filter competitive-programming-helper package && corepack pnpm --filter cph-submit package && node tools/verify-release-contents.js",
+    "install:local": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File tools/install-local-vscode.ps1",
+    "bundle:release": "corepack pnpm run test:browser && node tools/create-release-bundle.js",
+    "test:browser": "node tools/verify-webview-layout.cjs",
+    "test:release": "node --test tools/tests/release-bundle.test.cjs",
+    "test:live-submit": "corepack pnpm --filter @cph/live-submit-tests live",
+    "test:live-submit:ui": "corepack pnpm --filter @cph/live-submit-tests ui",
+    "test:live-submit:discover": "corepack pnpm --filter @cph/live-submit-tests discover",
+    "test:live-submit:unit": "corepack pnpm --filter @cph/live-submit-tests test"
+  },
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=22"
+  },
+  "pnpm": {
+    "overrides": {
+      "minimatch@>=9 <11.0.1": "11.0.9",
+      "brace-expansion@1": "^1.1.21",
+      "brace-expansion@2": "^2.1.7",
+      "brace-expansion@5": "^5.0.12",
+      "fast-uri@3": "^3.1.9",
+      "js-yaml@3": "^3.15.2",
+      "js-yaml@4": "^4.3.2",
+      "qs@6": "^6.16.1",
+      "serialize-javascript@7": "^7.1.3"
+    }
+  }
+}

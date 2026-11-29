@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+    <body>
+        <div data-e2e="code-editor-input">
+            <button class="select__control">Compiler</button>
+            <div role="listbox">
+                <button
+                    class="select__option"
+                    role="option"
+                    data-compiler="GXX20"
+                >
+                    GNU C++20 GCC</button
+                ><button
+                    class="select__option"
+                    role="option"
+                    data-compiler="GCC"
+                >
+                    C (gcc)</button
+                ><button
+                    class="select__option"
+                    role="option"
+                    data-compiler="PYTHON3"
+                >
+                    Python 3.12</button
+                ><button
+                    class="select__option"
+                    role="option"
+                    data-compiler="PYPY3"
+                >
+                    PyPy 3.10</button
+                ><button
+                    class="select__option"
+                    role="option"
+                    data-compiler="JAVAC"
+                >
+                    Java 21</button
+                ><button
+                    class="select__option"
+                    role="option"
+                    data-compiler="RUST"
+                >
+                    Rust 2021 stable
+                </button>
+            </div>
+            <div class="cm-editor">
+                <div class="cm-content" contenteditable="true"></div>
+            </div>
+        </div>
+        <button data-e2e="problem-set-bottom-submit-btn" type="button">
+            保存
+        </button>
+    </body>
+</html>

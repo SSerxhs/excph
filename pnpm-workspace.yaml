@@ -1,0 +1,6 @@
+packages:
+  - packages/*
+  - tools/live-submit-tests
+allowBuilds:
+  '@vscode/vsce-sign': false
+  keytar: false

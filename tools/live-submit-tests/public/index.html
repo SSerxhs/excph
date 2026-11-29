@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>exCPH 一键真实提交测试</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, "Segoe UI", sans-serif;
+        background: #0d1117;
+        color: #e6edf3;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 28px;
+      }
+      header,
+      .toolbar,
+      .runbar {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 24px;
+      }
+      .muted {
+        color: #8b949e;
+      }
+      .panel {
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      select,
+      button {
+        border: 1px solid #30363d;
+        border-radius: 6px;
+        background: #0d1117;
+        color: #e6edf3;
+        padding: 9px 12px;
+      }
+      input[type="checkbox"] {
+        width: 17px;
+        height: 17px;
+        accent-color: #238636;
+      }
+      button {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      button.primary {
+        background: #238636;
+        border-color: #2ea043;
+      }
+      button.danger {
+        background: #da3633;
+        border-color: #f85149;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .status {
+        padding: 5px 9px;
+        border-radius: 999px;
+        background: #30363d;
+        font-size: 13px;
+      }
+      .warning {
+        color: #f2cc60;
+      }
+      .count {
+        font-weight: 700;
+        font-size: 18px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .metric {
+        background: #0d1117;
+        border: 1px solid #30363d;
+        border-radius: 8px;
+        padding: 12px;
+      }
+      .metric strong {
+        display: block;
+        font-size: 22px;
+        margin-top: 4px;
+      }
+      .passed {
+        color: #3fb950;
+      }
+      .failed {
+        color: #f85149;
+      }
+      .blocked {
+        color: #f2cc60;
+      }
+      .recent-results {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        min-width: 104px;
+      }
+      .recent-result-box {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        border: 1px solid transparent;
+      }
+      .recent-result-box.passed {
+        background: #238636;
+        border-color: #3fb950;
+      }
+      .recent-result-box.failed {
+        background: #da3633;
+        border-color: #f85149;
+      }
+      .recent-result-box.empty {
+        background: #21262d;
+        border-color: #30363d;
+      }
+      a.recent-result-box:hover {
+        filter: brightness(1.25);
+      }
+      .case-table {
+        width: auto;
+        min-width: 620px;
+      }
+      .case-table th,
+      .case-table td {
+        padding: 7px 9px;
+        white-space: nowrap;
+      }
+      .case-table .problem-link {
+        display: inline-block;
+        min-width: 44px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        text-align: left;
+        border-bottom: 1px solid #30363d;
+        padding: 9px 7px;
+      }
+      th {
+        color: #8b949e;
+        font-size: 13px;
+      }
+      a {
+        color: #58a6ff;
+      }
+      #log {
+        margin: 10px 0 0;
+        max-height: 360px;
+        overflow: auto;
+        white-space: pre-wrap;
+        font:
+          12px/1.55 Consolas,
+          monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>exCPH 一键真实提交测试</h1>
+          <div class="muted">
+            可勾选任意若干任务一键提交；未勾选时运行当前 OJ 和语言筛选结果
+          </div>
+        </div>
+        <span id="status" class="status">loading</span>
+      </header>
+
+      <section class="panel toolbar">
+        <label
+          >OJ
+          <select id="oj">
+            <option value="">全部 16 个 OJ</option>
+          </select>
+        </label>
+        <label
+          >语言
+          <select id="language">
+            <option value="">全部语言</option>
+          </select>
+        </label>
+        <span>当前筛选 <span id="filteredCount" class="count">0</span> 项</span>
+        <span>已勾选 <span id="selectedCount" class="count">0</span> 项</span>
+        <button id="selectFiltered">勾选当前筛选</button>
+        <button id="clearSelected">清空勾选</button>
+      </section>
+
+      <section class="panel">
+        <table class="case-table">
+          <thead>
+            <tr>
+              <th>选择</th>
+              <th>OJ</th>
+              <th>语言</th>
+              <th>期望</th>
+              <th>固定题目</th>
+              <th>最近结果</th>
+            </tr>
+          </thead>
+          <tbody id="cases"></tbody>
+        </table>
+      </section>
+
+      <section class="panel runbar">
+        <span class="warning"
+          >点击后会立即产生真实且不可撤回的 OJ 提交。运行前关闭占用 27121 的 VS
+          Code 窗口，并保持浏览器扩展开启。</span
+        >
+        <button id="run" class="primary">一键提交当前筛选</button>
+        <button id="cancel" class="danger" disabled>取消/停止跟踪</button>
+      </section>
+
+      <section class="panel">
+        <strong>批次结果</strong>
+        <div class="metrics">
+          <div class="metric">
+            <span class="muted">当前提交</span
+            ><strong id="liveSubmission">--</strong>
+          </div>
+          <div class="metric">
+            <span class="muted">成功率</span
+            ><strong id="successRate">--</strong>
+          </div>
+          <div class="metric">
+            <span class="muted">总计</span><strong id="resultTotal">0</strong>
+          </div>
+          <div class="metric">
+            <span class="muted">通过</span
+            ><strong id="resultPassed" class="passed">0</strong>
+          </div>
+          <div class="metric">
+            <span class="muted">失败</span
+            ><strong id="resultFailed" class="failed">0</strong>
+          </div>
+          <div class="metric">
+            <span class="muted">阻塞</span
+            ><strong id="resultBlocked" class="blocked">0</strong>
+          </div>
+          <div class="metric">
+            <span class="muted">跳过</span><strong id="resultSkipped">0</strong>
+          </div>
+        </div>
+        <h3>未通过详情</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>状态</th>
+              <th>入口</th>
+              <th>语言</th>
+              <th>场景</th>
+              <th>期望</th>
+              <th>实际</th>
+              <th>原因</th>
+              <th>详情</th>
+            </tr>
+          </thead>
+          <tbody id="failures">
+            <tr>
+              <td colspan="8" class="muted">尚无批次结果</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <strong>实时日志</strong>
+        <pre id="log"></pre>
+      </section>
+    </main>
+    <script>
+      const token = "__UI_TOKEN__";
+      let config;
+      let active = false;
+      let currentResults = new Map();
+      const selectedCaseIds = new Set();
+      const $ = (id) => document.getElementById(id);
+      const esc = (value) =>
+        String(value).replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char],
+        );
+      const log = (line) => {
+        $("log").textContent +=
+          `[${new Date().toLocaleTimeString()}] ${line}\n`;
+        $("log").scrollTop = $("log").scrollHeight;
+      };
+      const staleTokenReloadKey = "excph-live-ui-stale-token-reload";
+      const api = async (url, options = {}) => {
+        const response = await fetch(url, {
+          ...options,
+          headers: { "x-excph-ui-token": token, ...(options.headers || {}) },
+        });
+        const body = await response.json();
+        if (response.status === 403 && body.error === "forbidden") {
+          const lastReloadAt = Number(
+            sessionStorage.getItem(staleTokenReloadKey) || 0,
+          );
+          if (Date.now() - lastReloadAt > 5000) {
+            sessionStorage.setItem(staleTokenReloadKey, String(Date.now()));
+            window.location.reload();
+            return await new Promise(() => {});
+          }
+        }
+        if (!response.ok)
+          throw new Error(body.error || `HTTP ${response.status}`);
+        sessionStorage.removeItem(staleTokenReloadKey);
+        return body;
+      };
+      const filteredCases = () => {
+        const oj = $("oj").value;
+        const language = $("language").value;
+        return config.cases.filter(
+          (item) =>
+            (!oj || (item.target || item.oj) === oj) &&
+            (!language || item.language === language),
+        );
+      };
+      const render = () => {
+        const cases = filteredCases();
+        $("filteredCount").textContent = cases.length;
+        $("selectedCount").textContent = selectedCaseIds.size;
+        $("cases").innerHTML =
+          cases
+            .map(
+              (item) => `
+    <tr>
+      <td><input type="checkbox" data-case-id="${esc(item.id)}" ${selectedCaseIds.has(item.id) ? "checked" : ""} ${active ? "disabled" : ""} aria-label="选择 ${esc(item.id)}"></td>
+      <td>${esc(item.target)}</td>
+      <td>${esc(item.language)}</td>
+      <td>${esc(item.expected.join("/"))}</td>
+      <td><a class="problem-link" href="${esc(item.problemUrl)}" target="_blank" rel="noreferrer" title="${esc(item.problemUrl)}">打开</a></td>
+      <td><div class="recent-results">${Array.from(
+        { length: 5 },
+        (_, index) => {
+          const result = (item.recentResults || [])[index];
+          if (!result)
+            return `<span class="recent-result-box empty" aria-label="暂无结果"></span>`;
+          const className = result.status === "passed" ? "passed" : "failed";
+          const label = result.status === "passed" ? "符合预期" : "不符合预期";
+          return result.detailUrl
+            ? `<a class="recent-result-box ${className}" href="${esc(result.detailUrl)}" target="_blank" rel="noreferrer" title="${esc(label)}" aria-label="${esc(label)}"></a>`
+            : `<span class="recent-result-box ${className}" title="${esc(label)}" aria-label="${esc(label)}"></span>`;
+        },
+      ).join("")}</div></td>
+    </tr>`,
+            )
+            .join("") ||
+          `<tr><td colspan="6" class="muted">该筛选没有预置测试</td></tr>`;
+        const runCount = selectedCaseIds.size || cases.length;
+        $("run").textContent = selectedCaseIds.size
+          ? `一键提交已勾选 ${runCount} 项`
+          : `一键提交当前筛选 ${runCount} 项`;
+        $("run").disabled = active || runCount === 0;
+        $("selectFiltered").disabled = active || cases.length === 0;
+        $("clearSelected").disabled = active || selectedCaseIds.size === 0;
+      };
+      const setStatus = (status) => {
+        $("status").textContent =
+          status === "waiting_for_user_action"
+            ? "等待浏览器人工验证"
+            : status === "blocked"
+              ? "需要人工处理，批次已停止"
+              : status;
+        active = [
+          "waiting_for_browser",
+          "waiting_for_user_action",
+          "running",
+          "cancelling",
+        ].includes(status);
+        $("cancel").disabled = !active;
+        render();
+      };
+      const renderResults = (results) => {
+        const counts = { passed: 0, failed: 0, blocked: 0, skipped: 0 };
+        results.forEach((item) => {
+          counts[item.status] = (counts[item.status] || 0) + 1;
+        });
+        $("resultTotal").textContent = results.length;
+        $("resultPassed").textContent = counts.passed;
+        $("resultFailed").textContent = counts.failed;
+        $("resultBlocked").textContent = counts.blocked;
+        $("resultSkipped").textContent = counts.skipped;
+        $("successRate").textContent = results.length
+          ? `${((counts.passed * 100) / results.length).toFixed(1)}%`
+          : "--";
+        const failures = results.filter((item) => item.status !== "passed");
+        $("failures").innerHTML =
+          failures
+            .map(
+              (item) => `
+    <tr>
+      <td class="${esc(item.status)}">${esc(item.status)}</td>
+      <td>${esc(item.target || item.oj || "")}</td>
+      <td>${esc(item.language || "")}</td>
+      <td>${esc(item.scenario || "")}</td>
+      <td>${esc(item.expected.join("/"))}</td>
+      <td>${esc(item.actualCode || "")}</td>
+      <td>${esc(item.reason || "")}</td>
+      <td>${item.detailUrl ? `<a href="${esc(item.detailUrl)}" target="_blank" rel="noreferrer">打开</a>` : ""}</td>
+    </tr>`,
+            )
+            .join("") ||
+          `<tr><td colspan="8" class="passed">全部通过</td></tr>`;
+      };
+      const handleEvent = (event) => {
+        const data = JSON.parse(event.data);
+        if (data.type === "status") setStatus(data.detail.status);
+        if (data.type === "submission") {
+          const item = data.detail;
+          const progress =
+            item.testNumber !== undefined
+              ? `${item.testNumber}${item.testTotal !== undefined ? `/${item.testTotal}` : ""}`
+              : "";
+          $("liveSubmission").textContent = [
+            item.state,
+            item.verdict,
+            progress,
+            item.submissionId ? `#${item.submissionId}` : "",
+            item.error?.message,
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          log(
+            `${item.jobId.slice(0, 8)} ${item.state} ${item.verdict || ""} ${progress} ${item.submissionId || ""}`,
+          );
+        } else if (data.type === "case-result") {
+          const item = data.detail;
+          currentResults.set(item.caseId, item);
+          renderResults([...currentResults.values()]);
+          const target = config.cases.find(
+            (candidate) => candidate.id === item.caseId,
+          );
+          if (target) {
+            target.recentResults = [
+              item,
+              ...(target.recentResults || []),
+            ].slice(0, 5);
+            render();
+          }
+          log(
+            `${item.caseId}: ${item.status} ${item.actualCode || ""} ${item.reason || ""}`,
+          );
+        } else if (data.type === "case-results") {
+          renderResults(data.detail);
+          log(`批次完成：${data.detail.length} 项`);
+        } else if (data.type === "case-history") {
+          config.cases.forEach((item) => {
+            item.recentResults = data.detail[item.id] || [];
+          });
+          render();
+        } else if (data.type === "error") {
+          log(data.detail);
+        }
+      };
+      async function init() {
+        config = await api("/api/config");
+        if (config.uiApiVersion !== 5) {
+          config.cases = [];
+          setStatus("restart_required");
+          log(
+            "当前 UI 服务仍是旧版本。请关闭 BAT 窗口后重新双击启动，不能使用新页面连接旧筛选 API。",
+          );
+          return;
+        }
+        config.ojFilters.forEach((oj) =>
+          $("oj").insertAdjacentHTML(
+            "beforeend",
+            `<option value="${esc(oj)}">${esc(oj)}</option>`,
+          ),
+        );
+        config.languageFilters.forEach((language) =>
+          $("language").insertAdjacentHTML(
+            "beforeend",
+            `<option value="${esc(language)}">${esc(language)}</option>`,
+          ),
+        );
+        setStatus(config.status);
+        render();
+        const stream = new EventSource(
+          `/api/events?token=${encodeURIComponent(token)}`,
+        );
+        [
+          "status",
+          "submission",
+          "case-result",
+          "case-results",
+          "case-history",
+          "error",
+        ].forEach((name) => stream.addEventListener(name, handleEvent));
+      }
+      $("oj").addEventListener("change", render);
+      $("language").addEventListener("change", render);
+      $("cases").addEventListener("change", (event) => {
+        const checkbox = event.target.closest(
+          'input[type="checkbox"][data-case-id]',
+        );
+        if (!checkbox) return;
+        if (checkbox.checked) selectedCaseIds.add(checkbox.dataset.caseId);
+        else selectedCaseIds.delete(checkbox.dataset.caseId);
+        render();
+      });
+      $("selectFiltered").addEventListener("click", () => {
+        filteredCases().forEach((item) => selectedCaseIds.add(item.id));
+        render();
+      });
+      $("clearSelected").addEventListener("click", () => {
+        selectedCaseIds.clear();
+        render();
+      });
+      $("run").addEventListener("click", async () => {
+        try {
+          currentResults = new Map();
+          renderResults([]);
+          $("liveSubmission").textContent = "--";
+          const result = await api("/api/run", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(
+              selectedCaseIds.size
+                ? { caseIds: [...selectedCaseIds] }
+                : { oj: $("oj").value, language: $("language").value },
+            ),
+          });
+          log(`已启动 ${result.count} 项真实提交`);
+        } catch (error) {
+          log(error.message);
+        }
+      });
+      $("cancel").addEventListener("click", async () => {
+        try {
+          await api("/api/cancel", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: "{}",
+          });
+        } catch (error) {
+          log(error.message);
+        }
+      });
+      init().catch((error) => log(error.message));
+    </script>
+  </body>
+</html>

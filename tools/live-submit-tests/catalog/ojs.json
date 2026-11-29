@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "ojs": [
+    {
+      "id": "codeforces",
+      "enabled": true,
+      "languages": ["cpp", "python", "rust"],
+      "verdictSources": ["https://codeforces.com/apiHelp/objects#Submission"],
+      "verdictAliases": {
+        "AC": ["OK", "Accepted"],
+        "WA": ["WRONG_ANSWER", "Wrong Answer"],
+        "CE": ["COMPILATION_ERROR", "Compilation Error"],
+        "TLE": ["TIME_LIMIT_EXCEEDED", "Time Limit Exceeded"],
+        "RE": ["RUNTIME_ERROR", "Runtime Error"],
+        "MLE": ["MEMORY_LIMIT_EXCEEDED", "Memory Limit Exceeded"],
+        "ILE": ["IDLENESS_LIMIT_EXCEEDED", "Idleness Limit Exceeded"]
+      }
+    },
+    {
+      "id": "nowcoder",
+      "enabled": true,
+      "languages": ["cpp", "python", "rust"],
+      "verdictSources": ["https://ac.nowcoder.com/acm/contest/vip-index"],
+      "verdictAliases": {
+        "AC": ["Accepted", "答案正确"],
+        "WA": ["Wrong Answer", "答案错误", "格式错误"],
+        "CE": ["Compilation Error", "编译错误"],
+        "TLE": ["Time Limit Exceeded", "运行超时"],
+        "RE": ["Runtime Error", "运行时错误", "非零返回", "段错误", "浮点错误"],
+        "MLE": ["Memory Limit Exceeded", "内存超限"]
+      }
+    },
+    {
+      "id": "luogu",
+      "enabled": false,
+      "languages": ["cpp", "python", "rust"],
+      "verdictSources": ["https://www.luogu.com.cn/wiki/help"],
+      "verdictAliases": {
+        "AC": ["Accepted"],
+        "WA": ["Wrong Answer"],
+        "CE": ["Compile Error"],
+        "TLE": ["Time Limit Exceeded"],
+        "RE": ["Runtime Error"],
+        "MLE": ["Memory Limit Exceeded"]
+      },
+      "notes": "Production submission is currently disabled."
+    },
+    {
+      "id": "atcoder",
+      "enabled": true,
+      "languages": ["cpp", "python", "rust"],
+      "verdictSources": ["https://atcoder.jp/contests/practice2/glossary"],
+      "verdictAliases": {
+        "AC": ["AC", "Accepted"],
+        "WA": ["WA", "Wrong Answer"],
+        "CE": ["CE", "Compilation Error"],
+        "TLE": ["TLE", "Time Limit Exceeded"],
+        "RE": ["RE", "Runtime Error"],
+        "MLE": ["MLE", "Memory Limit Exceeded"],
+        "PE": ["PE", "Presentation Error"],
+        "ILE": ["ILE", "Idleness Limit Exceeded"]
+      }
+    },
+    {
+      "id": "qoj",
+      "enabled": true,
+      "languages": ["cpp", "python", "rust"],
+      "verdictSources": ["https://qoj.ac/submissions"],
+      "verdictAliases": {
+        "AC": ["Accepted"],
+        "WA": ["Wrong Answer"],
+        "CE": ["Compile Error"],
+        "TLE": ["TL", "Time Limit Exceeded"],
+        "RE": ["Runtime Error"],
+        "MLE": ["ML", "Memory Limit Exceeded"]
+      }
+    },
+    {
+      "id": "pta",
+      "enabled": true,
+      "languages": [
+        "cpp",
+        "python",
+        "rust",
+        "c",
+        "js",
+        "java",
+        "ruby",
+        "csharp",
+        "go",
+        "haskell"
+      ],
+      "verdictSources": ["https://pintia.cn/problem-sets"],
+      "verdictAliases": {
+        "AC": ["Accepted", "答案正确"],
+        "WA": ["Wrong Answer", "答案错误", "格式错误"],
+        "CE": ["Compilation Error", "编译错误"],
+        "TLE": ["Time Limit Exceeded", "运行超时"],
+        "RE": [
+          "Runtime Error",
+          "NON_ZERO_EXIT_CODE",
+          "多种错误",
+          "非零返回",
+          "段错误",
+          "浮点错误"
+        ],
+        "MLE": ["Memory Limit Exceeded", "内存超限"]
+      }
+    },
+    {
+      "id": "libreoj",
+      "enabled": true,
+      "languages": ["cpp", "python", "rust"],
+      "verdictSources": ["https://loj.ac/s"],
+      "verdictAliases": {
+        "AC": ["Accepted"],
+        "WA": ["Wrong Answer"],
+        "CE": ["Compile Error"],
+        "TLE": ["Time Limit Exceeded"],
+        "RE": ["Runtime Error"],
+        "MLE": ["Memory Limit Exceeded"]
+      }
+    },
+    {
+      "id": "virtualjudge",
+      "enabled": true,
+      "languages": ["cpp", "python", "rust"],
+      "verdictSources": ["https://vjudge.net/status"],
+      "verdictAliases": {
+        "AC": ["Accepted"],
+        "WA": ["Wrong Answer"],
+        "CE": ["Compilation Error"],
+        "TLE": ["Time Limit Exceeded"],
+        "RE": ["Runtime Error"],
+        "MLE": ["Memory Limit Exceeded"]
+      },
+      "notes": "Verdicts depend on the downstream OJ."
+    },
+    {
+      "id": "yosupo",
+      "enabled": true,
+      "languages": ["cpp", "python", "rust"],
+      "verdictSources": ["https://judge.yosupo.jp/submission"],
+      "verdictAliases": {
+        "AC": ["AC", "Accepted"],
+        "WA": ["WA", "Wrong Answer"],
+        "CE": ["CE", "Compilation Error"],
+        "TLE": ["TLE", "Time Limit Exceeded"],
+        "RE": ["RE", "Runtime Error"],
+        "MLE": ["MLE", "Memory Limit Exceeded"]
+      }
+    },
+    {
+      "id": "hdu",
+      "enabled": true,
+      "languages": ["cpp"],
+      "verdictSources": ["https://acm.hdu.edu.cn/status.php"],
+      "verdictAliases": {
+        "AC": ["Accepted"],
+        "WA": ["Wrong Answer"],
+        "CE": ["Compilation Error"],
+        "TLE": ["Time Limit Exceeded"],
+        "RE": ["Runtime Error"],
+        "MLE": ["Memory Limit Exceeded"]
+      }
+    },
+    {
+      "id": "codechef",
+      "enabled": true,
+      "languages": ["cpp", "python", "rust"],
+      "verdictSources": ["https://www.codechef.com/submissions"],
+      "verdictAliases": {
+        "AC": ["accepted", "Accepted"],
+        "WA": ["wrong", "Wrong Answer"],
+        "CE": ["compile", "Compilation Error"],
+        "TLE": ["time", "Time Limit Exceeded"],
+        "RE": ["runtime", "Runtime Error"],
+        "MLE": ["Memory Limit Exceeded"]
+      }
+    },
+    {
+      "id": "kattis",
+      "enabled": true,
+      "languages": ["cpp", "python", "rust"],
+      "verdictSources": ["https://open.kattis.com/help/judgements"],
+      "verdictAliases": {
+        "AC": ["Accepted"],
+        "WA": ["Wrong Answer"],
+        "CE": ["Compile Error"],
+        "TLE": ["Time Limit Exceeded"],
+        "RE": ["Run Time Error"],
+        "MLE": ["Memory Limit Exceeded"]
+      }
+    },
+    {
+      "id": "spoj",
+      "enabled": true,
+      "languages": ["cpp", "python", "rust"],
+      "verdictSources": ["https://www.spoj.com/status/"],
+      "verdictAliases": {
+        "AC": ["accepted"],
+        "WA": ["wrong answer"],
+        "CE": ["compilation error"],
+        "TLE": ["time limit exceeded"],
+        "RE": ["runtime error"],
+        "MLE": ["memory limit exceeded"]
+      }
+    },
+    {
+      "id": "hydro",
+      "enabled": true,
+      "languages": ["cpp", "python", "rust"],
+      "verdictSources": ["https://hydro.ac/status"],
+      "verdictAliases": {
+        "AC": ["Accepted"],
+        "WA": ["Wrong Answer"],
+        "CE": ["Compile Error"],
+        "TLE": ["Time Limit Exceeded"],
+        "RE": ["Runtime Error"],
+        "MLE": ["Memory Limit Exceeded"]
+      }
+    },
+    {
+      "id": "jisuanke",
+      "enabled": true,
+      "languages": ["cpp", "python"],
+      "verdictSources": ["https://www.jisuanke.com/"],
+      "verdictAliases": {
+        "AC": ["Accepted", "答案正确"],
+        "WA": ["Wrong Answer", "答案错误"],
+        "CE": ["Compilation Error", "编译错误"],
+        "TLE": ["Time Limit Exceeded", "运行超时"],
+        "RE": ["Runtime Error", "运行错误"],
+        "MLE": ["Memory Limit Exceeded", "内存超限"]
+      }
+    }
+  ]
+}

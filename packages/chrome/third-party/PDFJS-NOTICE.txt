@@ -1,0 +1,11 @@
+PDF.js 4.10.38
+Copyright Mozilla Foundation
+许可：Apache License, Version 2.0，完整原文见 PDFJS-LICENSE.txt。
+来源：https://github.com/mozilla/pdf.js/tree/v4.10.38
+
+exCPH 修改说明（2026-11-28，SSerxhs）：构建 pdfParserContentScript 时，
+webpack-sanitize-pdfjs-loader.js 将 PDF.js 中仅供 Node.js 回退分支使用的
+import.meta.url 替换为固定占位 URL，以避免把本机构建路径写入浏览器产物。
+随包 pdf.worker.min.mjs 未作上述修改。其他模块仍由常规 webpack 打包。
+
+此文件是 exCPH 提供的归属与修改说明，并非 PDF.js 上游提供的 NOTICE。

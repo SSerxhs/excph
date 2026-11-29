@@ -1,0 +1,43 @@
+{
+    "name": "cph-submit",
+    "version": "0.1.7",
+    "description": "exCPH 浏览器后端：导入竞赛题目和比赛、提交代码并跟踪评测结果。",
+    "main": "out/extension.js",
+    "author": "SSerxhs",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/SSerxhs/excph.git",
+        "directory": "packages/chrome"
+    },
+    "homepage": "https://github.com/SSerxhs/excph/tree/excph/packages/chrome",
+    "bugs": {
+        "url": "https://github.com/SSerxhs/excph/issues"
+    },
+    "devDependencies": {
+        "@types/node": "^20.9.5",
+        "copy-webpack-plugin": "^14.0.0",
+        "linkedom": "^0.18.13",
+        "prettier": "^3.8.3",
+        "ts-loader": "^9.5.1",
+        "typescript": "^5.5.3",
+        "webpack": "^5.93.0",
+        "webpack-cli": "^5.1.4"
+    },
+    "scripts": {
+        "webpack-dev": "webpack --mode=development",
+        "webpack": "webpack --mode=production",
+        "tsc": "tsc",
+        "tsc-dev": "tsc --watch",
+        "test:unit": "tsc -p tsconfig.test.json && node --test test-dist/tests/*.test.js",
+        "smoke:bundle": "node test-bundle-startup.js",
+        "package": "node create-zip.js && npm run smoke:bundle",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "dependencies": {
+        "@cph/protocol": "workspace:*",
+        "@types/chrome": "^0.0.268",
+        "pdfjs-dist": "4.10.38"
+    }
+}

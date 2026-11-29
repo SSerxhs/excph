@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "defaults": {
+    "timeoutMs": 600000,
+    "intervalMs": 5000,
+    "maxSubmissions": 10
+  },
+  "cases": [
+    {
+      "id": "codeforces-cpp-ac",
+      "oj": "codeforces",
+      "problem": {
+        "url": "https://codeforces.com/problemset/problem/4/A",
+        "id": "4A",
+        "contestId": "4",
+        "index": "A"
+      },
+      "language": "cpp",
+      "sourceFile": "../fixtures/codeforces/watermelon/ac.cpp",
+      "expected": ["AC"],
+      "scenario": "accepted"
+    },
+    {
+      "id": "codeforces-python-wa",
+      "oj": "codeforces",
+      "problem": {
+        "url": "https://codeforces.com/problemset/problem/4/A",
+        "id": "4A",
+        "contestId": "4",
+        "index": "A"
+      },
+      "language": "python",
+      "sourceFile": "../fixtures/codeforces/watermelon/wa.py",
+      "expected": ["WA"],
+      "scenario": "wrong_answer"
+    },
+    {
+      "id": "codeforces-rust-ce",
+      "oj": "codeforces",
+      "problem": {
+        "url": "https://codeforces.com/problemset/problem/4/A",
+        "id": "4A",
+        "contestId": "4",
+        "index": "A"
+      },
+      "language": "rust",
+      "sourceFile": "../fixtures/codeforces/watermelon/ce.rs",
+      "expected": ["CE"],
+      "scenario": "compilation_error"
+    },
+    {
+      "id": "codeforces-cpp-tle",
+      "oj": "codeforces",
+      "problem": {
+        "url": "https://codeforces.com/problemset/problem/4/A",
+        "id": "4A",
+        "contestId": "4",
+        "index": "A"
+      },
+      "language": "cpp",
+      "sourceFile": "../fixtures/codeforces/watermelon/tle.cpp",
+      "expected": ["TLE"],
+      "scenario": "time_limit"
+    },
+    {
+      "id": "codeforces-python-re",
+      "oj": "codeforces",
+      "problem": {
+        "url": "https://codeforces.com/problemset/problem/4/A",
+        "id": "4A",
+        "contestId": "4",
+        "index": "A"
+      },
+      "language": "python",
+      "sourceFile": "../fixtures/codeforces/watermelon/re.py",
+      "expected": ["RE"],
+      "scenario": "runtime_error"
+    },
+    {
+      "id": "codeforces-rust-mle",
+      "oj": "codeforces",
+      "problem": {
+        "url": "https://codeforces.com/problemset/problem/4/A",
+        "id": "4A",
+        "contestId": "4",
+        "index": "A"
+      },
+      "language": "rust",
+      "sourceFile": "../fixtures/codeforces/watermelon/mle.rs",
+      "expected": ["MLE"],
+      "scenario": "memory_limit"
+    },
+    {
+      "id": "codeforces-cpp-ole",
+      "oj": "codeforces",
+      "problem": {
+        "url": "https://codeforces.com/problemset/problem/4/A",
+        "id": "4A",
+        "contestId": "4",
+        "index": "A"
+      },
+      "language": "cpp",
+      "sourceFile": "../fixtures/codeforces/watermelon/ole.cpp",
+      "expected": ["OLE"],
+      "scenario": "output_limit"
+    },
+    {
+      "id": "codeforces-rust-nonzero",
+      "oj": "codeforces",
+      "problem": {
+        "url": "https://codeforces.com/problemset/problem/4/A",
+        "id": "4A",
+        "contestId": "4",
+        "index": "A"
+      },
+      "language": "rust",
+      "sourceFile": "../fixtures/codeforces/watermelon/nonzero.rs",
+      "expected": ["RE"],
+      "scenario": "nonzero_exit"
+    },
+    {
+      "id": "codeforces-cpp-divide-zero",
+      "oj": "codeforces",
+      "problem": {
+        "url": "https://codeforces.com/problemset/problem/4/A",
+        "id": "4A",
+        "contestId": "4",
+        "index": "A"
+      },
+      "language": "cpp",
+      "sourceFile": "../fixtures/codeforces/watermelon/divide-zero.cpp",
+      "expected": ["RE"],
+      "scenario": "divide_by_zero"
+    },
+    {
+      "id": "codeforces-python-ile",
+      "oj": "codeforces",
+      "problem": {
+        "url": "https://codeforces.com/problemset/problem/679/A",
+        "id": "679A",
+        "contestId": "679",
+        "index": "A"
+      },
+      "language": "python",
+      "sourceFile": "../fixtures/codeforces/bear-and-prime/ile.py",
+      "expected": ["ILE"],
+      "scenario": "interactive_idle",
+      "notes": "Interactive problem required to produce Idleness Limit Exceeded."
+    }
+  ]
+}

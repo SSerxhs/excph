@@ -1,0 +1,502 @@
+{
+  "schemaVersion": 1,
+  "defaults": {
+    "timeoutMs": 600000,
+    "intervalMs": 5000,
+    "maxSubmissions": 200
+  },
+  "cases": [
+    {
+      "id": "smoke-codeforces-gym-accepted",
+      "target": "codeforces",
+      "oj": "codeforces",
+      "problem": {
+        "url": "https://codeforces.com/gym/100001/problem/A",
+        "id": "100001A",
+        "contestId": "100001",
+        "index": "A"
+      },
+      "language": "cpp",
+      "sourceFile": "../fixtures/sites/codeforces-gym/ac.cpp",
+      "expected": ["AC"],
+      "scenario": "accepted",
+      "notes": "Single Codeforces Gym smoke; intentionally excluded from the full verdict/language matrix."
+    },
+    {
+      "id": "smoke-qoj-contest-accepted",
+      "target": "qoj",
+      "oj": "qoj",
+      "problem": {
+        "url": "https://qoj.ac/contest/3922/problem/18888",
+        "id": "18888",
+        "contestId": "3922",
+        "index": "18888"
+      },
+      "language": "cpp",
+      "sourceFile": "../fixtures/sites/qoj/ac.cpp",
+      "expected": ["AC"],
+      "scenario": "accepted",
+      "notes": "Single QOJ contest-route smoke; intentionally excluded from the full verdict/language matrix."
+    }
+  ],
+  "matrix": {
+    "targets": [
+      {
+        "id": "codeforces",
+        "oj": "codeforces",
+        "problem": {
+          "url": "https://codeforces.com/contest/4/problem/A",
+          "id": "4A",
+          "contestId": "4",
+          "index": "A"
+        },
+        "languages": [
+          "cpp",
+          "python",
+          "rust",
+          "c",
+          "js",
+          "java",
+          "ruby",
+          "csharp",
+          "go",
+          "haskell"
+        ],
+        "acceptedSourceFile": "../fixtures/codeforces/watermelon/ac.cpp",
+        "scenarioOverrides": {
+          "time_limit": {
+            "problem": {
+              "url": "https://codeforces.com/problemset/problem/4/A",
+              "id": "4A",
+              "contestId": "4",
+              "index": "A"
+            },
+            "notes": "Covers the ordinary problemset submission route within the shared Codeforces matrix."
+          },
+          "interactive_idle": {
+            "problem": {
+              "url": "https://codeforces.com/problemset/problem/679/A",
+              "id": "679A",
+              "contestId": "679",
+              "index": "A"
+            },
+            "language": "haskell",
+            "sourceFile": "../fixtures/scenarios/idle.hs",
+            "expected": ["ILE", "RE"],
+            "notes": "Uses the problemset route for a real interactive problem."
+          }
+        },
+        "notes": "Shares language and verdict coverage across contest and problemset routes instead of duplicating the matrix."
+      },
+      {
+        "id": "nowcoder-acm",
+        "oj": "nowcoder",
+        "problem": {
+          "url": "https://ac.nowcoder.com/acm/contest/88878/A",
+          "id": "88878A",
+          "contestId": "88878",
+          "index": "A"
+        },
+        "languages": [
+          "cpp",
+          "python",
+          "rust",
+          "c",
+          "js",
+          "java",
+          "ruby",
+          "csharp",
+          "go"
+        ],
+        "acceptedSourceFile": "../fixtures/sites/nowcoder-acm/ac.cpp",
+        "notes": "Exercises the ac.nowcoder.com ACM/contest submission path."
+      },
+      {
+        "id": "nowcoder-practice",
+        "oj": "nowcoder",
+        "problem": {
+          "url": "https://www.nowcoder.com/practice/72195b26cb0a4483a1f9fdf314ad63fa",
+          "id": "72195b26cb0a4483a1f9fdf314ad63fa",
+          "index": "72195b26cb0a4483a1f9fdf314ad63fa"
+        },
+        "languages": ["cpp", "python", "rust", "c", "js", "java", "go"],
+        "acceptedSourceFile": "../fixtures/sites/a-plus-b/ac.cpp",
+        "notes": "Exercises the separate www.nowcoder.com/practice submission bridge."
+      },
+      {
+        "id": "atcoder",
+        "oj": "atcoder",
+        "problem": {
+          "url": "https://atcoder.jp/contests/abc086/tasks/abc086_a",
+          "id": "abc086_a",
+          "contestId": "abc086",
+          "index": "A"
+        },
+        "languages": [
+          "cpp",
+          "python",
+          "rust",
+          "c",
+          "js",
+          "java",
+          "ruby",
+          "csharp",
+          "go",
+          "haskell"
+        ],
+        "submissionIntervalMs": 60000,
+        "acceptedSourceFile": "../fixtures/sites/atcoder/ac.cpp"
+      },
+      {
+        "id": "qoj",
+        "oj": "qoj",
+        "problem": {
+          "url": "https://qoj.ac/problem/18888",
+          "id": "18888",
+          "index": "18888"
+        },
+        "languages": ["cpp", "python", "rust", "c", "java", "go", "haskell"],
+        "acceptedSourceFile": "../fixtures/sites/qoj/ac.cpp",
+        "notes": "Uses an ordinary single-source constructive problem; QOJ problem 1 is intentionally excluded because it requires three files."
+      },
+      {
+        "id": "pta",
+        "oj": "pta",
+        "problem": {
+          "url": "https://pintia.cn/problem-sets/994805260223102976/problems/994805325918486528",
+          "id": "994805325918486528",
+          "contestId": "994805260223102976",
+          "index": "1001"
+        },
+        "languages": [
+          "cpp",
+          "python",
+          "rust",
+          "c",
+          "js",
+          "java",
+          "ruby",
+          "csharp",
+          "go",
+          "haskell"
+        ],
+        "acceptedSourceFile": "../fixtures/sites/pta/pat-basic-1001/ac.cpp",
+        "scenarioOverrides": {
+          "runtime_error": {
+            "language": "rust",
+            "sourceFile": "../fixtures/codeforces/watermelon/re.rs",
+            "notes": "Rust is exercised by a regular deterministic runtime-error case rather than only a supplemental language probe."
+          },
+          "interactive_idle": {
+            "expected": ["ILE", "RE", "TLE"],
+            "notes": "PTA evaluates the idle probe on a non-interactive fixed problem, where a time-limit verdict is also acceptable."
+          }
+        },
+        "notes": "Uses PAT Basic 1001 from the long-lived practice set so C, C++, Java, and Python are tested in a problem set that enables those compilers."
+      },
+      {
+        "id": "libreoj",
+        "oj": "libreoj",
+        "problem": {
+          "url": "https://loj.ac/p/1",
+          "id": "1",
+          "index": "1"
+        },
+        "languages": ["cpp", "python", "rust", "c", "java"],
+        "acceptedSourceFile": "../fixtures/sites/a-plus-b/ac.cpp",
+        "scenarioOverrides": {
+          "interactive_idle": {
+            "enabled": false,
+            "notes": "LOJ problem 1 is a public Traditional A+B problem, not an interactive problem; this idle probe cannot establish ILE coverage."
+          }
+        }
+      },
+      {
+        "id": "virtualjudge",
+        "oj": "virtualjudge",
+        "problem": {
+          "url": "https://vjudge.net/problem/POJ-1000",
+          "id": "POJ-1000",
+          "index": "POJ-1000"
+        },
+        "languages": ["cpp", "c", "java"],
+        "acceptedSourceFile": "../fixtures/sites/a-plus-b/ac.cpp"
+      },
+      {
+        "id": "yosupo",
+        "oj": "yosupo",
+        "problem": {
+          "url": "https://judge.yosupo.jp/problem/aplusb",
+          "id": "aplusb",
+          "index": "aplusb"
+        },
+        "languages": ["cpp", "python", "rust", "java", "go"],
+        "acceptedSourceFile": "../fixtures/sites/a-plus-b/ac.cpp",
+        "scenarioOverrides": {
+          "memory_limit": {
+            "expected": ["MLE", "RE"],
+            "notes": "Yosupo may terminate an over-limit JVM as RE after memory usage reaches the configured limit."
+          },
+          "interactive_idle": {
+            "expected": ["TLE"],
+            "notes": "Yosupo has no distinct ILE verdict; the idle probe is evaluated as TLE."
+          }
+        }
+      },
+      {
+        "id": "hdu",
+        "oj": "hdu",
+        "problem": {
+          "url": "https://acm.hdu.edu.cn/showproblem.php?pid=1000",
+          "id": "1000",
+          "index": "1000"
+        },
+        "languages": ["cpp", "c", "java"],
+        "acceptedSourceFile": "../fixtures/hdu/a-plus-b/ac.cpp",
+        "scenarioOverrides": {
+          "runtime_error": {
+            "language": "cpp",
+            "sourceFile": "../fixtures/hdu/a-plus-b/runtime-error.cpp",
+            "notes": "Recursive stack-overflow probe with a volatile indirect call and a live 4 KiB frame to prevent tail-call optimization. The HDU verdict is not yet live-confirmed; only an actual RE passes."
+          },
+          "nonzero_exit": {
+            "language": "cpp",
+            "sourceFile": "../fixtures/hdu/a-plus-b/nonzero-exit.cpp",
+            "notes": "Win32 exception-status exit probe, not a memory access fault. HDU submission 40981547 returned WA for return 1. This replacement is not yet live-confirmed; only an actual RE passes."
+          },
+          "divide_by_zero": {
+            "language": "cpp",
+            "sourceFile": "../fixtures/hdu/a-plus-b/divide-by-zero.cpp",
+            "notes": "GNU x86 CPU division probe avoids C++ undefined division behavior. HDU submission 40981548 returned WA for return 1 / zero. This replacement is not yet live-confirmed; only an actual RE passes."
+          },
+          "interactive_idle": {
+            "enabled": false,
+            "notes": "HDU 1000 is not interactive. This idle probe only duplicates the existing TLE coverage."
+          }
+        }
+      },
+      {
+        "id": "codechef",
+        "oj": "codechef",
+        "problem": {
+          "url": "https://www.codechef.com/problems/FLOW001",
+          "id": "FLOW001",
+          "index": "FLOW001"
+        },
+        "languages": [
+          "cpp",
+          "python",
+          "rust",
+          "c",
+          "js",
+          "java",
+          "ruby",
+          "csharp",
+          "go",
+          "haskell"
+        ],
+        "acceptedSourceFile": "../fixtures/sites/codechef/ac.cpp"
+      },
+      {
+        "id": "kattis",
+        "oj": "kattis",
+        "problem": {
+          "url": "https://open.kattis.com/problems/hello",
+          "id": "hello",
+          "index": "hello"
+        },
+        "languages": [
+          "cpp",
+          "python",
+          "rust",
+          "c",
+          "js",
+          "java",
+          "ruby",
+          "csharp",
+          "go",
+          "haskell"
+        ],
+        "acceptedSourceFile": "../fixtures/sites/kattis/ac.cpp"
+      },
+      {
+        "id": "spoj",
+        "oj": "spoj",
+        "problem": {
+          "url": "https://www.spoj.com/problems/TEST/",
+          "id": "TEST",
+          "index": "TEST"
+        },
+        "languages": [
+          "cpp",
+          "python",
+          "rust",
+          "c",
+          "js",
+          "java",
+          "ruby",
+          "csharp",
+          "go",
+          "haskell"
+        ],
+        "acceptedSourceFile": "../fixtures/sites/spoj/ac.cpp"
+      },
+      {
+        "id": "hydro",
+        "oj": "hydro",
+        "problem": {
+          "url": "https://hydro.ac/d/Hydro/p/H1000",
+          "id": "H1000",
+          "contestId": "Hydro",
+          "index": "H1000"
+        },
+        "languages": [
+          "cpp",
+          "python",
+          "rust",
+          "c",
+          "js",
+          "java",
+          "csharp",
+          "go",
+          "haskell"
+        ],
+        "acceptedSourceFile": "../fixtures/sites/a-plus-b/ac.cpp"
+      },
+      {
+        "id": "jisuanke",
+        "oj": "jisuanke",
+        "problem": {
+          "url": "https://www.jisuanke.com/problem/T1001",
+          "id": "T1001",
+          "index": "T1001"
+        },
+        "languages": ["cpp", "python", "c", "java", "go"],
+        "acceptedSourceFile": "../fixtures/sites/a-plus-b/ac.cpp"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "accepted",
+        "scenario": "accepted",
+        "expected": ["AC"],
+        "sourceFiles": {}
+      },
+      {
+        "id": "wrong-answer",
+        "scenario": "wrong_answer",
+        "expected": ["WA"],
+        "sourceFiles": {
+          "cpp": "../fixtures/codeforces/watermelon/wa.cpp",
+          "python": "../fixtures/codeforces/watermelon/wa.py",
+          "rust": "../fixtures/codeforces/watermelon/wa.rs"
+        }
+      },
+      {
+        "id": "compile-error",
+        "scenario": "compilation_error",
+        "expected": ["CE"],
+        "sourceFiles": {
+          "cpp": "../fixtures/codeforces/watermelon/ce.cpp",
+          "python": "../fixtures/codeforces/watermelon/ce.py",
+          "rust": "../fixtures/codeforces/watermelon/ce.rs"
+        }
+      },
+      {
+        "id": "time-limit",
+        "scenario": "time_limit",
+        "expected": ["TLE"],
+        "sourceFiles": {
+          "c": "../fixtures/scenarios/time-limit.c",
+          "cpp": "../fixtures/codeforces/watermelon/tle.cpp",
+          "python": "../fixtures/codeforces/watermelon/tle.py",
+          "rust": "../fixtures/codeforces/watermelon/tle.rs"
+        }
+      },
+      {
+        "id": "runtime-error",
+        "scenario": "runtime_error",
+        "expected": ["RE"],
+        "sourceFiles": {
+          "js": "../fixtures/scenarios/runtime-error.js",
+          "cpp": "../fixtures/codeforces/watermelon/re.cpp",
+          "python": "../fixtures/codeforces/watermelon/re.py",
+          "rust": "../fixtures/codeforces/watermelon/re.rs"
+        }
+      },
+      {
+        "id": "memory-limit",
+        "scenario": "memory_limit",
+        "expected": ["MLE"],
+        "sourceFiles": {
+          "java": "../fixtures/scenarios/memory-limit.java",
+          "cpp": "../fixtures/codeforces/watermelon/mle.cpp",
+          "python": "../fixtures/codeforces/watermelon/mle.py",
+          "rust": "../fixtures/codeforces/watermelon/mle.rs"
+        }
+      },
+      {
+        "id": "output-limit",
+        "scenario": "output_limit",
+        "expected": ["OLE", "TLE", "RE", "WA"],
+        "sourceFiles": {
+          "ruby": "../fixtures/scenarios/output-limit.rb",
+          "cpp": "../fixtures/scenarios/output-limit.cpp",
+          "python": "../fixtures/scenarios/output-limit.py",
+          "rust": "../fixtures/scenarios/output-limit.rs"
+        }
+      },
+      {
+        "id": "nonzero-exit",
+        "scenario": "nonzero_exit",
+        "expected": ["RE"],
+        "sourceFiles": {
+          "csharp": "../fixtures/scenarios/nonzero-exit.cs",
+          "cpp": "../fixtures/scenarios/nonzero-exit.cpp",
+          "python": "../fixtures/scenarios/nonzero-exit.py",
+          "rust": "../fixtures/scenarios/nonzero-exit.rs"
+        }
+      },
+      {
+        "id": "divide-by-zero",
+        "scenario": "divide_by_zero",
+        "expected": ["RE"],
+        "sourceFiles": {
+          "go": "../fixtures/scenarios/divide-by-zero.go",
+          "cpp": "../fixtures/scenarios/divide-by-zero.cpp",
+          "python": "../fixtures/scenarios/divide-by-zero.py",
+          "rust": "../fixtures/scenarios/divide-by-zero.rs"
+        }
+      },
+      {
+        "id": "interactive-idle",
+        "scenario": "interactive_idle",
+        "expected": ["ILE", "RE"],
+        "sourceFiles": {
+          "haskell": "../fixtures/scenarios/idle.hs",
+          "cpp": "../fixtures/scenarios/idle.cpp",
+          "python": "../fixtures/scenarios/idle.py",
+          "rust": "../fixtures/scenarios/idle.rs"
+        },
+        "notes": "ILE is preferred; RE is accepted when the OJ terminates an idle/non-interactive program as a runtime failure."
+      }
+    ],
+    "languageProbe": {
+      "scenario": "time_limit",
+      "expected": ["TLE"],
+      "notes": "Uses a non-CE result to prove that the requested live OJ language was actually selected.",
+      "sourceFiles": {
+        "cpp": "../fixtures/codeforces/watermelon/tle.cpp",
+        "python": "../fixtures/codeforces/watermelon/tle.py",
+        "rust": "../fixtures/codeforces/watermelon/tle.rs",
+        "c": "../fixtures/scenarios/time-limit.c",
+        "js": "../fixtures/scenarios/time-limit.js",
+        "java": "../fixtures/scenarios/time-limit.java",
+        "ruby": "../fixtures/scenarios/time-limit.rb",
+        "csharp": "../fixtures/scenarios/time-limit.cs",
+        "go": "../fixtures/scenarios/time-limit.go",
+        "haskell": "../fixtures/scenarios/time-limit.hs"
+      }
+    }
+  }
+}

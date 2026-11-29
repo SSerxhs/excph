@@ -1,0 +1,191 @@
+{
+    "manifest_version": 3,
+    "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr3V6dvR7pEx/3YvLGd6WWTi9a6cYvmFa4NhvFMHJosdRCI70XTGriXr0Wxzx9DJytYor6+HBzWXYMu37ZjYCQq1PnaIqz3O5Jtikc53fShIFb5LHTgObSs8pst37AwXhwz2nfaYt2b+hRHX3Rukx6JnLxvZ2IbbjkO67xdT+tFqm6fecNLNROCZW+gnV94b+3EG6gTueseonR7pGr5mX66AMvkOA+ciGWSgm/+SEO+cRDgZAwK1RS8HXadFijggVSR5ria/V6SQJyZoFPiSGEdcy/x3WSH8FPaFedYfuNF7Sj+Snq22b6Qu7P2jyHqZlm/JU6xIZ5YPHNcnSoV6TmwIDAQAB",
+    "minimum_chrome_version": "116",
+    "permissions": [
+        "scripting",
+        "webNavigation",
+        "offscreen",
+        "storage",
+        "tabs",
+        "notifications"
+    ],
+    "host_permissions": [
+        "http://127.0.0.1/*",
+        "https://codeforces.com/*",
+        "https://*.codeforces.com/*",
+        "https://codeforces.net/*",
+        "https://*.codeforces.net/*",
+        "https://codeforc.es/*",
+        "https://ac.nowcoder.com/*",
+        "https://www.nowcoder.com/*",
+        "https://nowcoder.com/*",
+        "https://questionbank.nowcoder.com/*",
+        "https://victorinox.nowcoder.com/*",
+        "https://www.luogu.com.cn/*",
+        "https://luogu.com.cn/*",
+        "https://atcoder.jp/*",
+        "https://www.codechef.com/*",
+        "https://codechef.com/*",
+        "https://open.kattis.com/*",
+        "https://*.kattis.com/*",
+        "https://hydro.ac/*",
+        "https://*.hydro.ac/*",
+        "https://www.jisuanke.com/*",
+        "https://jisuanke.com/*",
+        "https://acm.hdu.edu.cn/*",
+        "http://acm.hdu.edu.cn/*",
+        "https://loj.ac/*",
+        "https://*.loj.ac/*",
+        "https://libreoj.com/*",
+        "https://www.libreoj.com/*",
+        "https://vjudge.net/*",
+        "https://*.vjudge.net/*",
+        "https://judge.yosupo.jp/*",
+        "https://v3.api.judge.yosupo.jp/*",
+        "https://leetcode.com/*",
+        "https://*.leetcode.com/*",
+        "https://*.spoj.com/*",
+        "https://spoj.com/*",
+        "https://maang.in/*",
+        "https://qoj.ac/*",
+        "https://*.qoj.ac/*",
+        "https://uoj.ac/*",
+        "https://*.uoj.ac/*",
+        "https://pintia.cn/*",
+        "https://*.pintia.cn/*"
+    ],
+    "background": {
+        "service_worker": "dist/backgroundScript.js",
+        "type": "module"
+    },
+    "web_accessible_resources": [
+        {
+            "resources": ["dist/pdf.worker.min.mjs"],
+            "matches": [
+                "https://qoj.ac/*", "https://*.qoj.ac/*",
+                "https://codeforces.com/*", "https://*.codeforces.com/*",
+                "https://codeforces.net/*", "https://*.codeforces.net/*",
+                "https://codeforc.es/*"
+            ]
+        }
+    ],
+    "action": {
+        "default_title": "添加当前题目到 exCPH"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://ac.nowcoder.com/*",
+                "https://www.nowcoder.com/practice/*",
+                "https://nowcoder.com/practice/*"
+            ],
+            "js": ["dist/nowcoderResultCaptureScript.js"],
+            "run_at": "document_start",
+            "world": "MAIN"
+        },
+        {
+            "matches": ["https://pintia.cn/*", "https://*.pintia.cn/*"],
+            "js": ["dist/ptaResultCaptureScript.js"],
+            "run_at": "document_start",
+            "world": "MAIN"
+        },
+        {
+            "matches": [
+                "https://loj.ac/*",
+                "https://*.loj.ac/*",
+                "https://libreoj.com/*",
+                "https://www.libreoj.com/*",
+                "https://vjudge.net/*",
+                "https://*.vjudge.net/*"
+            ],
+            "js": ["dist/ojResultCaptureScript.js"],
+            "run_at": "document_start",
+            "world": "MAIN"
+        },
+        {
+            "matches": [
+                "https://codeforces.com/*",
+                "https://*.codeforces.com/*",
+                "https://codeforces.net/*",
+                "https://*.codeforces.net/*",
+                "https://codeforc.es/*",
+                "https://ac.nowcoder.com/*",
+                "https://www.nowcoder.com/practice/*",
+                "https://nowcoder.com/practice/*",
+                "https://www.luogu.com.cn/*",
+                "https://luogu.com.cn/*",
+                "https://atcoder.jp/*",
+                "https://www.codechef.com/*",
+                "https://codechef.com/*",
+                "https://open.kattis.com/*",
+                "https://*.kattis.com/*",
+                "https://hydro.ac/*",
+                "https://*.hydro.ac/*",
+                "https://www.jisuanke.com/*",
+                "https://jisuanke.com/*",
+                "https://acm.hdu.edu.cn/*",
+                "http://acm.hdu.edu.cn/*",
+                "https://loj.ac/*",
+                "https://*.loj.ac/*",
+                "https://libreoj.com/*",
+                "https://www.libreoj.com/*",
+                "https://vjudge.net/*",
+                "https://*.vjudge.net/*",
+                "https://judge.yosupo.jp/*",
+                "https://leetcode.com/*",
+                "https://*.leetcode.com/*",
+                "https://*.spoj.com/*",
+                "https://spoj.com/*",
+                "https://maang.in/*",
+                "https://qoj.ac/*",
+                "https://*.qoj.ac/*",
+                "https://uoj.ac/*",
+                "https://*.uoj.ac/*",
+                "https://pintia.cn/*",
+                "https://*.pintia.cn/*"
+            ],
+            "js": ["dist/parserContentScript.js"],
+            "run_at": "document_idle"
+        },
+        {
+            "matches": [
+                "https://codeforces.com/*",
+                "https://*.codeforces.com/*",
+                "https://ac.nowcoder.com/*",
+                "https://www.nowcoder.com/practice/*",
+                "https://nowcoder.com/practice/*",
+                "https://www.luogu.com.cn/*",
+                "https://luogu.com.cn/*",
+                "https://atcoder.jp/*",
+                "https://www.codechef.com/*",
+                "https://codechef.com/*",
+                "https://hydro.ac/*",
+                "https://*.hydro.ac/*",
+                "https://www.jisuanke.com/*",
+                "https://jisuanke.com/*",
+                "https://acm.hdu.edu.cn/*",
+                "http://acm.hdu.edu.cn/*",
+                "https://qoj.ac/*",
+                "https://*.qoj.ac/*",
+                "https://uoj.ac/*",
+                "https://*.uoj.ac/*",
+                "https://loj.ac/*",
+                "https://*.loj.ac/*",
+                "https://libreoj.com/*",
+                "https://www.libreoj.com/*",
+                "https://vjudge.net/*",
+                "https://*.vjudge.net/*",
+                "https://judge.yosupo.jp/*",
+                "https://open.kattis.com/*",
+                "https://*.kattis.com/*",
+                "https://spoj.com/*",
+                "https://*.spoj.com/*",
+                "https://pintia.cn/*",
+                "https://*.pintia.cn/*"
+            ],
+            "js": ["dist/multiOjContentScript.js"],
+            "run_at": "document_idle"
+        }
+    ]
+}

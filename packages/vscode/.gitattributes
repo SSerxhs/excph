@@ -1,0 +1,15 @@
+# Force LF line endings for all text files
+* text=auto eol=lf
+
+# Explicitly mark binary files to prevent them from being modified
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg text eol=lf
+*.ttf binary
+*.exe binary
+
+# Preserve the original toolchain license bytes and whitespace.
+native/third-party/COPYING*.txt -text -eol whitespace=-blank-at-eol,-blank-at-eof

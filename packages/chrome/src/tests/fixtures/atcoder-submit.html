@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+    <body>
+        <form action="/contests/abc350/submit" method="post">
+            <select id="select-task" name="data.TaskScreenName">
+                <option value="abc350_a">A</option>
+                <option value="abc350_b">B</option>
+            </select>
+            <div id="select-lang-abc350_a">
+                <select name="data.LanguageId">
+                    <option value="5001">C++ 20 (gcc 12.2)</option>
+                    <option value="5002">C++ 23 (gcc 14.2)</option>
+                    <option value="5003">Python (CPython 3.13)</option>
+                    <option value="5004">PyPy 3.11</option>
+                    <option value="5005">Rust (rustc 1.85.0)</option>
+                </select>
+            </div>
+            <textarea id="sourceCode" name="sourceCode"></textarea>
+            <button type="submit">Submit</button>
+        </form>
+    </body>
+</html>

@@ -1,0 +1,21 @@
+exCPH includes original testlib sources and adapts the finite-value branch of
+doubleCompare from testlib.h.
+
+Upstream: https://github.com/MikeMirzayanov/testlib
+Revision: 1e4e8a24c79c6bad3becbdb5a332ffc352b7d5dd
+Source: https://github.com/MikeMirzayanov/testlib/blob/1e4e8a24c79c6bad3becbdb5a332ffc352b7d5dd/testlib.h
+Copyright (c) 2005-2025 Mike Mirzayanov
+License: MIT; see testlib-LICENSE.txt in this directory.
+
+native/testlib/upstream/testlib.h and upstream/checkers/*.cpp retain the
+original upstream bytes. The Windows x64 native checker selects the original
+lcmp, wcmp, ncmp, nyesno, rcmp4, rcmp6 and rcmp9 implementations. The exCPH
+driver adds Unicode file-path handling and extracts only a short failure
+position for the interface. See native/testlib/README.md for build details.
+The default trimcmp and platforms without a native checker use streaming
+comparison; trimcmp is not the upstream fcmp rule.
+
+Modified for exCPH: translated to TypeScript; callers validate that both inputs
+are finite, so testlib's NaN/infinity branches are not included. The epsilon
+rounding guard and relative interval based on the expected value are retained.
+This does not make every exCPH checker a complete testlib implementation.

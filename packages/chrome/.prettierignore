@@ -1,0 +1,6 @@
+dist/
+test-dist/
+chrome/
+firefox/
+node_modules/
+*.zip

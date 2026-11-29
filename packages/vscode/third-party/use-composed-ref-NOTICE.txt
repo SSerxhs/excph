@@ -1,0 +1,11 @@
+exCPH 使用 use-composed-ref 1.4.0，作者为 Andarist。
+
+上游：https://github.com/Andarist/use-composed-ref
+版本：1.4.0
+提交：ea2c9d969f2f90a349f4c99338b806423824cea2
+许可声明：https://github.com/Andarist/use-composed-ref/blob/ea2c9d969f2f90a349f4c99338b806423824cea2/package.json
+npm 元数据：https://registry.npmjs.org/use-composed-ref/1.4.0
+
+该版本的上游 package.json 明确声明 MIT，但 npm 安装包和对应上游提交均未单独附带 LICENSE 文件。
+本目录的 use-composed-ref-LICENSE.txt 因此附上标准 MIT 条款及作者署名；这是对上游许可声明的补充呈现，未声称该文件来自上游。
+exCPH 于 2026-11-28 补充这份许可交付说明；组件代码按原样打包。

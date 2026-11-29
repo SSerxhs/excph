@@ -1,0 +1,17 @@
+{
+  "name": "@cph/protocol",
+  "version": "0.1.7",
+  "private": true,
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/tests/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.9.5",
+    "typescript": "^5.5.3"
+  }
+}

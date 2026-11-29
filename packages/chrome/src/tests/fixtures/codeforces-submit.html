@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+    <body>
+        <form class="submit-form">
+            <input type="hidden" name="csrf_token" value="fixture-csrf" />
+            <input type="hidden" name="submittedProblemCode" />
+            <select name="programTypeId">
+                <option value="1">GNU C++17</option>
+                <option value="2">GNU C++23 (GCC 14-64, msys2)</option>
+                <option value="3">PyPy 3-64</option>
+                <option value="4">Rust 2021</option>
+                <option value="5">Clang++20 Diagnostics</option>
+            </select>
+            <textarea name="source"></textarea>
+            <button type="submit">Submit</button>
+        </form>
+    </body>
+</html>

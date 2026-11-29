@@ -1,0 +1,5 @@
+installer/macos/*.sh text eol=lf
+installer/macos/*.command text eol=lf
+installer/macos/*.js text eol=lf
+installer/tests/*.sh text eol=lf
+packages/vscode/native/third-party/COPYING*.txt -text whitespace=-blank-at-eol,-blank-at-eof
